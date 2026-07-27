@@ -1,206 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simon Njoroge | Datasheet</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simon Njoroge · Datasheet</title>
   <style>
+    /* ── reset & base ── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
     body {
-      background-color: #ffffff;
+      background: #ffffff;
       color: #000000;
-      font-family: "Courier New", monospace;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
       line-height: 1.5;
-      padding: 40px;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
     }
-
     .container {
-      max-width: 900px;
-      margin: auto;
+      max-width: 950px;
+      width: 100%;
+      padding: 30px 35px;
+      border: 1px solid #ccc;
+      background: #fff;
     }
 
-    h1, h2 {
-      color: #000000;
-      margin-bottom: 5px;
+    /* ── typography ── */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: normal;
+      letter-spacing: 2px;
+      margin: 0 0 2px 0;
+    }
+    .subhead {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .tagline {
+      font-size: 0.95rem;
+      color: #222;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #aaa;
+      padding-bottom: 12px;
     }
 
     .section {
-      margin-top: 30px;
+      margin-top: 24px;
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 2px;
+      margin-bottom: 10px;
     }
 
-    .divider {
-      border-bottom: 1px solid #ccc;
-      margin: 10px 0 20px 0;
+    /* ── ASCII boxes ── */
+    .ascii-box {
+      border: 1px solid #000;
+      padding: 12px 14px;
+      margin: 6px 0 12px 0;
+      background: #fafafa;
+      white-space: pre-wrap;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .ascii-box strong {
+      font-weight: bold;
+      color: #000;
     }
 
-    .tagline {
-      color: #333;
-      margin-bottom: 20px;
-    }
-
-    .grid {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 16px 24px;
+      margin-top: 4px;
     }
 
-    .box {
-      border: 1px solid #ccc;
-      padding: 15px;
-      border-radius: 6px;
+    .project-entry {
+      border-bottom: 1px dashed #ccc;
+      padding: 8px 0 6px 0;
     }
-
-    a {
-      color: #0066cc;
-      text-decoration: none;
+    .project-entry:last-child {
+      border-bottom: none;
     }
-
-    a:hover {
+    .project-name {
+      font-weight: bold;
+      display: inline-block;
+      min-width: 180px;
+    }
+    .project-desc {
+      display: inline-block;
+      color: #222;
+    }
+    .project-link {
+      float: right;
+      color: #000;
       text-decoration: underline;
     }
-
-    .mono {
-      white-space: pre-line;
+    .project-link:hover {
+      background: #eee;
     }
 
-    @media (max-width: 600px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+    .exp-entry {
+      margin-bottom: 10px;
+    }
+    .exp-date {
+      display: inline-block;
+      width: 130px;
+      font-weight: bold;
+    }
+    .exp-title {
+      font-weight: bold;
+    }
+    .exp-detail {
+      padding-left: 134px;
+      font-size: 0.92rem;
+      color: #111;
+    }
+
+    .contact-line {
+      display: inline-block;
+      margin-right: 24px;
+    }
+    .contact-line a {
+      color: #000;
+      text-decoration: underline;
+    }
+    .contact-line a:hover {
+      background: #eee;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #aaa;
+      margin: 12px 0;
+    }
+
+    .mono-block {
+      font-family: "Courier New", Courier, monospace;
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 20px 15px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .exp-date { width: auto; display: block; }
+      .exp-detail { padding-left: 0; }
+      .project-link { float: none; display: block; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
 
-    <h1>SIMON NJOROGE</h1>
-    <div class="divider"></div>
+  <!-- ─── HEADER ─── -->
+  <h1>SIMON NJOROGE</h1>
+  <div class="subhead">offensive security analyst — hacker — malware analyst / reverse engineer</div>
+  <div class="tagline">
+    2.0 years of hands‑on experience at the intersection of software engineering, penetration testing,
+    malware analysis, malware development, and reverse engineering for mission‑critical systems.
+  </div>
 
-    <p class="tagline">
-      Full-stack software engineer and emerging security analyst focused on building
-      intelligent, real-time systems and analyzing system vulnerabilities.
-    </p>
+  <!-- ─── DOMAINS ─── -->
+  <div class="section">
+    <div class="section-title">domains</div>
+    <p style="font-size:1rem;">Fintech • EdTech • Enterprise</p>
+  </div>
 
-    <div class="section">
-      <h2>DATASHEET</h2>
-      <div class="divider"></div>
-      <p>
-        Year 3 BSc. Information Technology (Expected 2027)<br>
-        Backend systems • AI-integrated platforms • Security learning (post-exploitation, malware analysis)
-      </p>
-    </div>
-
-    <div class="section">
-      <h2>DOMAINS</h2>
-      <div class="divider"></div>
-      <p>Web Platforms • Mobile Systems • AI Applications • Cybersecurity • Real-time Systems</p>
-    </div>
-
-    <div class="section">
-      <h2>EXPERTISE</h2>
-      <div class="divider"></div>
-      <div class="grid">
-        <div class="box">BACKEND<br>Node.js • REST APIs • Auth • Real-time</div>
-        <div class="box">FRONTEND<br>React • React Native • Flutter</div>
-        <div class="box">SYSTEMS<br>HLS/FFmpeg • APIs • Event-driven</div>
-        <div class="box">SECURITY<br>Malware Analysis • Post-Exploitation • Reverse Engineering</div>
-        <div class="box">AI SYSTEMS<br>Automation • Recommendations</div>
+  <!-- ─── EXPERTISE ─── -->
+  <div class="section">
+    <div class="section-title">expertise</div>
+    <div class="grid-2">
+      <div>
+        <strong>BACKEND SYSTEMS</strong><br />
+        Node.js • PostgreSQL<br /><br />
+        <strong>FRONTEND &amp; MOBILE</strong><br />
+        React • Flutter • TypeScript
+      </div>
+      <div>
+        <strong>SECURITY (Malware/RE/Post‑Exploitation)</strong><br />
+        Malware Analysis • Reverse Engineering<br />
+        Post‑Exploitation • Penetration Testing<br /><br />
+        <strong>AI &amp; AUTOMATION</strong><br />
+        PyTorch • Local LLMs
       </div>
     </div>
-
-    <div class="section">
-      <h2>SECURITY</h2>
-      <div class="divider"></div>
-      <p class="mono">
-[MALWARE ANALYSIS]
-Static analysis • Dynamic analysis • Behavioral profiling
-- Strings extraction and metadata inspection
-- Identification of packed binaries and obfuscation patterns
-- Understanding PE structure (headers, sections, imports/exports)
-
-[DYNAMIC ANALYSIS]
-Runtime monitoring • Process behavior • System interaction
-- Execution in controlled VM environments
-- Monitoring file system, registry, and processes
-- Detection of persistence mechanisms
-
-[REVERSE ENGINEERING]
-Disassembly • Debugging • Code flow analysis
-- Tracing execution paths and key functions
-- Understanding interaction with OS-level APIs
-
-[POST-EXPLOITATION]
-System control • Persistence • Privilege concepts
-- Enumeration after compromise
-- Privilege escalation awareness
-- Persistence techniques and system abuse patterns
-
-[LAB ENVIRONMENTS]
-REMnux • FLARE VM • Controlled simulations
-- Safe malware experimentation
-- Replication of real-world attack behavior
-
-[SECURE DEVELOPMENT]
-Attack awareness • Defensive thinking • API security
-- Identifying vulnerabilities during development
-- Designing systems with security considerations
-      </p>
+    <div style="margin-top:6px; border-top:1px solid #ccc; padding-top:8px;">
+      <strong>Security Specializations</strong><br />
+      Malware Analysis · Reverse Engineering · Post‑Exploitation · Penetration Testing
     </div>
-
-    <div class="section">
-      <h2>PROJECTS</h2>
-      <div class="divider"></div>
-
-      <p class="mono">
-EDUFLOW WORKSPACE
-AI-assisted LMS with plagiarism & AI detection
-<a href="https://github.com/simon001-ai/eduflow-workspace">GitHub</a>
-
-CRYPTO COMMUTER DASH
-Real-time crypto monitoring & alerts
-<a href="https://github.com/simon001-ai/crypto-commuter-dash">GitHub</a>
-
-TRAFFIC FLOW INSIGHTS
-AI navigation with real-time route optimization
-<a href="https://github.com/simon001-ai/traffic-flow-insights">GitHub</a>
-
-CAMPUS COUNSEL CONNECT
-Student mental health platform with anonymous support
-<a href="https://github.com/simon001-ai/campus-counsel-connect">GitHub</a>
-      </p>
+    <div style="margin-top:6px; border-top:1px solid #ccc; padding-top:8px;">
+      <strong>Tools</strong><br />
+      FLARE VM · Node.js · PostgreSQL · React · Flutter · PyTorch
     </div>
-
-    <div class="section">
-      <h2>CURRENT FOCUS</h2>
-      <div class="divider"></div>
-      <p>
-        Seeking attachment/internship<br>
-        Post-exploitation & malware analysis<br>
-        Scalable AI systems<br>
-        Backend architecture
-      </p>
-    </div>
-
-    <div class="section">
-      <h2>EXPERIENCE</h2>
-      <div class="divider"></div>
-      <p>
-        Project-based full-stack development<br>
-        Hackathons: Machakos University, Tharaka University
-      </p>
-    </div>
-
-    <div class="section">
-      <h2>CONTACT</h2>
-      <div class="divider"></div>
-      <p>
-        GitHub: <a href="https://github.com/simon001-ai">github.com/simon001-ai</a><br>
-        Email: simonnjihia13@gmail.com<br>
-        Tel: +254 768486548
-        Location: Kenya<br>
-        Role: Software Engineer • Security Analyst
-      </p>
-    </div>
-
   </div>
+
+  <!-- ─── PROJECTS ─── -->
+  <div class="section">
+    <div class="section-title">projects / open source</div>
+    <div class="ascii-box">
+      ┌──────────────────────────────────────────────────────────────────────┐
+      │  <strong>EDUFLOW WORKSPACE</strong>   AI‑assisted LMS with plagiarism &amp; AI detection         │
+      │  <a href="https://github.com/simon001-ai/eduflow-workspace">https://github.com/simon001-ai/eduflow-workspace</a>  │
+      │  [React · Node.js · PostgreSQL · WebSocket.io · AI API]           │
+      ├──────────────────────────────────────────────────────────────────────┤
+      │  <strong>CRYPTO COMMUTER DASH</strong>  Real‑time crypto monitoring &amp; alerts                │
+      │  <a href="https://github.com/simon001-ai/crypto-commuter-dash">https://github.com/simon001-ai/crypto-commuter-dash</a>  │
+      │  [React · Node.js · real‑time crypto APIs]                        │
+      ├──────────────────────────────────────────────────────────────────────┤
+      │  <strong>TRAFFIC FLOW INSIGHTS</strong>  AI navigation with real‑time route optimisation        │
+      │  <a href="https://github.com/simon001-ai/traffic-flow-insights">https://github.com/simon001-ai/traffic-flow-insights</a>  │
+      │  [React · Node.js · Google Maps API · real‑time road monitors]    │
+      ├──────────────────────────────────────────────────────────────────────┤
+      │  <strong>CAMPUS COUNSEL CONNECT</strong>  Student mental health platform with anonymous support  │
+      │  <a href="https://github.com/simon001-ai/campus-counsel-connect">https://github.com/simon001-ai/campus-counsel-connect</a>  │
+      │  [React · Node.js · PostgreSQL · WebSocket.io]                     │
+      ├──────────────────────────────────────────────────────────────────────┤
+      │  <strong>SIMON</strong> (WIP)  AI‑Agent (local) – cybersecurity specialist: malware analysis,  │
+      │  social engineering crafting, threat detection                     │
+      │  [PyTorch · local LLM · security toolchain]                        │
+      └──────────────────────────────────────────────────────────────────────┘
+    </div>
+    <p style="font-size:0.85rem; color:#444;">All projects: lead developer.</p>
+  </div>
+
+  <!-- ─── EXPERIENCE ─── -->
+  <div class="section">
+    <div class="section-title">experience</div>
+    <div class="exp-entry">
+      <span class="exp-date">2026/05 – 2026/08</span>
+      <span class="exp-title">Intern, Software Engineering</span>
+      <span style="color:#444;"> · E‑Learn, Thika</span>
+      <div class="exp-detail">
+        • Performed a security audit &amp; penetration test on the institution’s LMS.<br />
+        • Identified vulnerabilities: CSRF token bypass, CAPTCHA bypass, role assignment logic flaws, authentication logic issues.<br />
+        • Authored detailed report and submitted findings.<br />
+        • Collaborated with development team to remediate critical vulnerabilities.
+      </div>
+    </div>
+    <div style="margin-top:10px; border-top:1px dashed #ccc; padding-top:8px;">
+      <strong>Hackathons</strong><br />
+      <span style="display:inline-block; width:140px;">2026/03/11–13</span>
+      <strong>AI IN CYBERSECURITY</strong> — Tharaka University
+    </div>
+  </div>
+
+  <!-- ─── EDUCATION ─── -->
+  <div class="section">
+    <div class="section-title">education</div>
+    <div>
+      <strong>BSc Information Technology</strong><br />
+      Machakos University &nbsp;·&nbsp; 2023/09 – 2027/11 (expected)
+    </div>
+  </div>
+
+  <!-- ─── MISC ─── -->
+  <div class="section">
+    <div class="section-title">miscellaneous</div>
+    <div>
+      <strong>Community / Volunteer</strong><br />
+      Binary Golf – cooperating on project: padding bytes in ELF files<br /><br />
+      <strong>Languages</strong><br />
+      English (fluent) · Swahili (native) · Japanese (basic)
+    </div>
+  </div>
+
+  <!-- ─── CONTACT ─── -->
+  <div class="section">
+    <div class="section-title">contact</div>
+    <div>
+      <span class="contact-line">📧 <a href="mailto:simonnjihia13@gmail.com">simonnjihia13@gmail.com</a></span>
+      <span class="contact-line">🐙 <a href="https://github.com/simon001-ai">github.com/simon001-ai</a></span>
+      <span class="contact-line">🔗 <a href="https://www.linkedin.com/in/simon-njihia-8833792a0/">linkedin.com/in/simon-njihia</a></span>
+    </div>
+    <div style="margin-top:4px; color:#444;">
+      📍 Kenya · +254 768 486 548
+    </div>
+  </div>
+
+  <!-- ─── CURRENT FOCUS / GOALS ─── -->
+  <div class="section">
+    <div class="section-title">current focus &amp; goals</div>
+    <div style="border:1px solid #000; padding:10px 14px; background:#fafafa;">
+      <strong>Focus</strong><br />
+      Personal projects (scalable AI systems) · malware analysis (static/dynamic, reverse engineering)<br /><br />
+      <strong>Immediate goal</strong><br />
+      Seeking experience through mentorship and project collaboration in cybersecurity / offensive security.
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <hr />
+  <div style="font-size:0.8rem; color:#666; display:flex; justify-content:space-between; flex-wrap:wrap; margin-top:6px;">
+    <span>// simon001-ai · offensive security analyst</span>
+    <span>#malwareanalysis #reverseengineering #postexploitation</span>
+  </div>
+
+</div>
 </body>
 </html>
